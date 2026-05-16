@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  example:
+    name: end-to-end example / py${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: install all three libraries
+        run: pip install bedrockcache bedrockstack "ragvitals @ git+https://github.com/MukundaKatta/ragvitals@v0.1.0"
+      - name: run the end-to-end example
+        run: python examples/end_to_end.py
