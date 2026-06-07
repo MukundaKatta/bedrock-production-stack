@@ -17,7 +17,7 @@ from datetime import datetime, timedelta
 from unittest.mock import MagicMock
 
 from bedrockcache import Backend, audit
-from bedrockstack import Ledger, RetryPolicy, Usage, bedrock_default
+from bedrockstack import Ledger, Usage, bedrock_default
 from ragvitals import (
     Detector,
     InMemorySink,
@@ -126,12 +126,12 @@ def main() -> None:
 
     # 7. End-of-window: show what each library contributes.
     print("\n=== bedrockcache verdict ===")
-    print(f"  one audit per call; example caching=True for the wired request")
+    print("  one audit per call; example caching=True for the wired request")
 
     print("\n=== bedrockstack ledger ===")
     print(f"  total this window: ${ledger.dollars():.4f}")
     print(f"  by feature:        {ledger.totals(group_by='feature')}")
-    print(f"  per-user breakdown:")
+    print("  per-user breakdown:")
     for uid in ("u0", "u1", "u2", "u3"):
         print(f"    {uid}: ${ledger.dollars(user_id=uid):.4f}")
 
